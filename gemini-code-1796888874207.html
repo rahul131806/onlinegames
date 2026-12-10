@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeonArcade — Free Browser Games & VIP Rewards</title>
+  <style>
+    :root {
+      --bg-main: #090b10;
+      --bg-card: #121622;
+      --bg-card-hover: #181e2e;
+      --accent-cyan: #00f0ff;
+      --accent-purple: #8b5cf6;
+      --accent-gold: #f59e0b;
+      --text-primary: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .nav-badges {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .badge-pill {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.2), transparent 50%),
+                  linear-gradient(135deg, #111625 0%, #0c0f18 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.6;
+    }
+
+    /* Category Filter */
+    .categories {
+      display: flex;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cat-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent-cyan);
+      color: #05070a;
+      border-color: var(--accent-cyan);
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Games Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.4rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 240, 255, 0.4);
+      background: var(--bg-card-hover);
+    }
+
+    .card-thumb {
+      height: 150px;
+      background: #1a2035;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(9, 11, 16, 0.85);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .card-tag.vip {
+      color: var(--accent-gold);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .card-body {
+      padding: 1.1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .btn-play {
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent-cyan), #3b82f6);
+      color: #05070a;
+      transition: opacity 0.2s;
+    }
+
+    .btn-play:hover {
+      opacity: 0.9;
+    }
+
+    .btn-vip {
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent-gold), #ea580c);
+      color: #fff;
+      transition: opacity 0.2s;
+    }
+
+    .btn-vip:hover {
+      opacity: 0.9;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .game-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 960px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .game-frame-container {
+      width: 100%;
+      height: 540px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-frame-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* OGAds Offer Locker Modal */
+    .locker-modal {
+      background: #111522;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      padding: 1.8rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .locker-header {
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .locker-header h3 {
+      font-size: 1.35rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .locker-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .offers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .offer-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: #181e30;
+      border: 1px solid var(--border-subtle);
+      padding: 0.85rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .offer-item:hover {
+      border-color: var(--accent-gold);
+      transform: translateX(3px);
+    }
+
+    .offer-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #232b42;
+      flex-shrink: 0;
+    }
+
+    .offer-info {
+      flex: 1;
+    }
+
+    .offer-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .offer-instruction {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .offer-cta {
+      background: var(--accent-gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .status-box {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">⚡ NeonArcade</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search free HTML5 games..." />
+    </div>
+    <div class="nav-badges">
+      <span class="badge-pill" id="apiStatusBadge">● Free Games Ready</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Play Instant Browser Games</h1>
+        <p>Zero downloads required for free web arcade titles. Unlock exclusive pro game guides, VIP resource packs, and bonus downloads below.</p>
+      </div>
+    </section>
+
+    <!-- Category Filters -->
+    <div class="categories" id="categoryBar">
+      <button class="cat-btn active" data-cat="All">All Games</button>
+      <button class="cat-btn" data-cat="Action">Action</button>
+      <button class="cat-btn" data-cat="Arcade">Arcade</button>
+      <button class="cat-btn" data-cat="Puzzle">Puzzle</button>
+      <button class="cat-btn" data-cat="Racing">Racing</button>
+    </div>
+
+    <!-- Free Games Grid (Safe Zone: No Content Locker) -->
+    <h2 class="section-title">🎮 Free Online Games</h2>
+    <div class="grid" id="gamesGrid"></div>
+
+    <!-- VIP / Bonus Rewards Grid (OGAds Offer API Zone) -->
+    <h2 class="section-title">👑 VIP Rewards, Guides & Pro Packs</h2>
+    <div class="grid" id="vipGrid"></div>
+  </main>
+
+  <!-- Game Player Modal -->
+  <div class="modal-overlay" id="gameModal">
+    <div class="game-modal">
+      <div class="modal-header">
+        <strong id="modalGameTitle">Playing Game</strong>
+        <button class="close-btn" onclick="closeGameModal()">✕</button>
+      </div>
+      <div class="game-frame-container" id="gameFrameContainer"></div>
+    </div>
+  </div>
+
+  <!-- OGAds Live Offer API Locker Modal -->
+  <div class="modal-overlay" id="lockerModal">
+    <div class="locker-modal">
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="close-btn" onclick="closeLockerModal()">✕</button>
+      </div>
+      <div class="locker-header">
+        <h3 id="lockerTitle">Unlock VIP Reward</h3>
+        <p>Complete any 1 quick sponsor offer below to verify you're human and unlock your download instantly.</p>
+      </div>
+      <div id="offersContainer" class="offers-list"></div>
+      <div style="text-align:center; font-size:0.8rem; color:var(--text-muted);">
+        Waiting for offer completion...
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ==========================================
+     * CONFIGURATION SECTION
+     * ==========================================
+     */
+    const CONFIG = {
+      // 1. Apna GameMonetize / GameDistribution JSON Feed URL yahan dalein:
+      // Example: "https://gamemonetize.com/feed.php?format=0&num=30"
+      GAMES_API_URL: "",
+
+      // 2. Vercel Serverless Function endpoint jo /api/offers.js ko call karega:
+      OGADS_OFFERS_ENDPOINT: "/api/offers?max=5"
+    };
+
+    // Built-in fallback games (Jab tak aap apni external Games API URL nahi dalte)
+    const FALLBACK_GAMES = [
+      {
+        id: "g1",
+        title: "Cyber Drift 2077",
+        category: "Racing",
+        emoji: "🏎️",
+        desc: "High-speed neon highway racer with turbo boosts.",
+        url: "https://playsnake.org/"
+      },
+      {
+        id: "g2",
+        title: "Neon Block Puzzle",
+        category: "Puzzle",
+        emoji: "🧩",
+        desc: "Classic spatial block stacking challenge.",
+        url: "https://tetris.com/play-tetris"
+      },
+      {
+        id: "g3",
+        title: "Space Invader X",
+        category: "Action",
+        emoji: "🚀",
+        desc: "Defend the galaxy from incoming alien fleets.",
+        url: "https://freeinvaders.org/"
+      },
+      {
+        id: "g4",
+        title: "Pac-Neon Classic",
+        category: "Arcade",
+        emoji: "👾",
+        desc: "Eat all the glowing dots and dodge cyber ghosts.",
+        url: "https://freepacman.org/"
+      }
+    ];
+
+    // VIP Unlockable Items (Yahan OGAds Offer API trigger hoga)
+    const VIP_REWARDS = [
+      {
+        id: "vip1",
+        title: "Pro Gamer Cheat & Strategy Guide (PDF)",
+        emoji: "📘",
+        tag: "VIP GUIDE",
+        desc: "Complete walkthroughs, secret shortcuts, and high-score tricks."
+      },
+      {
+        id: "vip2",
+        title: "4K Neon Gaming Wallpaper Pack",
+        emoji: "🖼️",
+        tag: "FREE PACK",
+        desc: "25+ ultra-HD cyberpunk wallpapers for desktop & mobile."
+      },
+      {
+        id: "vip3",
+        title: "FPS Booster & Latency Config",
+        emoji: "⚡",
+        tag: "PRO TOOL",
+        desc: "Optimize browser graphics settings for smoother 120FPS gameplay."
+      }
+    ];
+
+    let allGames = [...FALLBACK_GAMES];
+    let activeCategory = "All";
+
+    // Fetch games from external API if configured
+    async function loadGames() {
+      if (!CONFIG.GAMES_API_URL) {
+        renderGames();
+        return;
+      }
+
+      const badge = document.getElementById("apiStatusBadge");
+      badge.textContent = "● Loading API Feed...";
+
+      try {
+        const res = await fetch(CONFIG.GAMES_API_URL);
+        const data = await res.json();
+
+        // GameMonetize / GameDistribution format normalization
+        const normalized = (Array.isArray(data) ? data : data.games || []).map((item, idx) => ({
+          id: item.id || `api-${idx}`,
+          title: item.title || "Untitled Game",
+          category: item.category || "Arcade",
+          thumb: item.thumb || item.asset || "",
+          emoji: "🎮",
+          desc: item.description ? item.description.slice(0, 75) + "..." : "Play instantly in browser.",
+          url: item.url || item.game_url
+        }));
+
+        if (normalized.length > 0) {
+          allGames = normalized;
+          badge.textContent = `● ${allGames.length} API Games Live`;
+        }
+      } catch (err) {
+        console.warn("External API failed, using fallback games:", err);
+        badge.textContent = "● Fallback Games Active";
+      }
+
+      renderGames();
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("gamesGrid");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+
+      const filtered = allGames.filter(g => {
+        const matchCat = activeCategory === "All" || g.category.toLowerCase().includes(activeCategory.toLowerCase());
+        const matchSearch = g.title.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(game => `
+        <div class="card">
+          <div class="card-thumb">
+            ${game.thumb ? `<img src="${game.thumb}" alt="${game.title}" loading="lazy" />` : game.emoji}
+            <span class="card-tag">${game.category}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${game.title}</div>
+              <div class="card-desc">${game.desc}</div>
+            </div>
+            <button class="btn-play" onclick="openGame('${game.title.replace(/'/g, "\\'")}', '${game.url}')">
+              ▶ Play Now
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderVipRewards() {
+      const vipGrid = document.getElementById("vipGrid");
+      vipGrid.innerHTML = VIP_REWARDS.map(item => `
+        <div class="card">
+          <div class="card-thumb">
+            ${item.emoji}
+            <span class="card-tag vip">${item.tag}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${item.title}</div>
+              <div class="card-desc">${item.desc}</div>
+            </div>
+            <button class="btn-vip" onclick="openOgadsLocker('${item.title.replace(/'/g, "\\'")}')">
+              🔓 Unlock Now
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Game Modal Logic
+    function openGame(title, url) {
+      document.getElementById("modalGameTitle").textContent = title;
+      document.getElementById("gameFrameContainer").innerHTML =
+        `<iframe src="${url}" allowfullscreen allow="autoplay; fullscreen"></iframe>`;
+      document.getElementById("gameModal").classList.add("open");
+    }
+
+    function closeGameModal() {
+      document.getElementById("gameModal").classList.remove("open");
+      document.getElementById("gameFrameContainer").innerHTML = "";
+    }
+
+    // OGAds Offer API Locker Logic
+    async function openOgadsLocker(rewardTitle) {
+      const modal = document.getElementById("lockerModal");
+      const container = document.getElementById("offersContainer");
+      document.getElementById("lockerTitle").textContent = `Unlock: ${rewardTitle}`;
+
+      container.innerHTML = `<div class="status-box">Loading available offers for your region...</div>`;
+      modal.classList.add("open");
+
+      try {
+        const res = await fetch(CONFIG.OGADS_OFFERS_ENDPOINT);
+        const data = await res.json();
+
+        if (data.success && data.offers && data.offers.length > 0) {
+          container.innerHTML = data.offers.map(offer => `
+            <a class="offer-item" href="${offer.link}" target="_blank" rel="noopener noreferrer">
+              <img class="offer-icon" src="${offer.picture || ''}" alt="" onerror="this.style.display='none'" />
+              <div class="offer-info">
+                <div class="offer-name">${offer.name_short || offer.name}</div>
+                <div class="offer-instruction">${offer.adcopy || 'Install & open app or complete quick survey'}</div>
+              </div>
+              <span class="offer-cta">Start →</span>
+            </a>
+          `).join("");
+        } else {
+          // Fallback preview agar Vercel par abhi OGADS_API_KEY add nahi hui hai
+          container.innerHTML = `
+            <div class="status-box" style="color:#f59e0b; margin-bottom:0.5rem;">
+              ⚠️ <strong>Demo Mode:</strong> Add <code>OGADS_API_KEY</code> in Vercel Environment Variables to load real geo-targeted offers.
+            </div>
+            <a class="offer-item" href="#" onclick="alert('Once OGADS_API_KEY is added in Vercel, this opens your real OGAds tracking link!'); return false;">
+              <div class="offer-info">
+                <div class="offer-name">Sample App Install Offer</div>
+                <div class="offer-instruction">Download & run for 30 seconds to unlock</div>
+              </div>
+              <span class="offer-cta">Free</span>
+            </a>
+          `;
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="status-box">Unable to reach /api/offers. Make sure you deployed the <code>api/offers.js</code> folder to Vercel.</div>`;
+      }
+    }
+
+    function closeLockerModal() {
+      document.getElementById("lockerModal").classList.remove("open");
+    }
+
+    // Event Listeners
+    document.getElementById("searchInput").addEventListener("input", renderGames);
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderGames();
+      });
+    });
+
+    // Init
+    loadGames();
+    renderVipRewards();
+  </script>
+</body>
+</html>

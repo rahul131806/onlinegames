@@ -6,15 +6,16 @@
   <title>NeonPulse Arcade – Free Instant Browser Games</title>
   <style>
     :root {
-      --bg-base: #090d16;
-      --surface-card: rgba(15, 23, 42, 0.78);
-      --surface-elevated: rgba(30, 41, 59, 0.85);
-      --border-hairline: rgba(148, 163, 184, 0.16);
-      --border-active: rgba(34, 211, 238, 0.45);
+      --bg-base: #111827;
+      --surface-card: rgba(30, 41, 59, 0.84);
+      --surface-elevated: rgba(51, 65, 85, 0.9);
+      --border-hairline: rgba(148, 163, 184, 0.25);
+      --border-active: rgba(34, 211, 238, 0.65);
       --accent-cyan: #22d3ee;
       --accent-indigo: #6366f1;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
+      --accent-violet: #a855f7;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
     }
 
     * {
@@ -45,16 +46,18 @@
       height: 44px;
     }
 
-    /* Subtle Mesh Wallpaper */
+    /* Brighter Twilight Mesh Wallpaper */
     #bgCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: -1;
-      background: radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
-                  radial-gradient(circle at 82% 25%, rgba(34, 211, 238, 0.12) 0%, transparent 45%),
-                  linear-gradient(180deg, #090d16 0%, #0b1120 100%);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(99, 102, 241, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.22) 0%, transparent 52%),
+        linear-gradient(155deg, #172554 0%, #1e1b4b 48%, #0f172a 100%);
     }
 
     /* Header */
@@ -63,7 +66,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(9, 13, 22, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       border-bottom: 1px solid var(--border-hairline);
       padding: 14px 5%;
       display: flex;
@@ -91,6 +94,7 @@
       display: grid;
       place-items: center;
       color: #090d16;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
     }
 
     nav {
@@ -116,7 +120,7 @@
     /* Hero */
     .hero {
       text-align: center;
-      padding: 60px 20px 42px;
+      padding: 58px 20px 40px;
       max-width: 820px;
       margin: 0 auto;
     }
@@ -127,10 +131,10 @@
       gap: 7px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      color: var(--accent-cyan);
-      font-size: 0.8rem;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #67e8f9;
+      font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 18px;
     }
@@ -142,10 +146,11 @@
       line-height: 1.15;
       margin-bottom: 14px;
       color: var(--text-primary);
+      text-shadow: 0 4px 24px rgba(15, 23, 42, 0.45);
     }
 
     .hero h1 span {
-      background: linear-gradient(90deg, var(--accent-cyan), #a5b4fc);
+      background: linear-gradient(90deg, #67e8f9, #c4b5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -172,18 +177,18 @@
       padding: 11px 22px;
       border-radius: 9px;
       border: none;
-      background: linear-gradient(135deg, var(--accent-indigo), #4f46e5);
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
       color: #fff;
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.32);
       transition: transform 0.18s, box-shadow 0.18s;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.45);
+      box-shadow: 0 10px 24px rgba(34, 211, 238, 0.42);
     }
 
     .btn-secondary {
@@ -224,7 +229,7 @@
       backdrop-filter: blur(12px);
       padding: 12px 16px;
       border-radius: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .categories {
@@ -237,7 +242,7 @@
       padding: 7px 14px;
       border-radius: 7px;
       border: 1px solid transparent;
-      background: transparent;
+      background: rgba(148, 163, 184, 0.08);
       color: var(--text-secondary);
       font-weight: 600;
       font-size: 0.86rem;
@@ -247,13 +252,13 @@
 
     .cat-btn:hover {
       color: var(--text-primary);
-      background: rgba(148, 163, 184, 0.1);
+      background: rgba(148, 163, 184, 0.18);
     }
 
     .cat-btn.active {
-      background: rgba(34, 211, 238, 0.14);
-      border-color: rgba(34, 211, 238, 0.35);
-      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.2);
+      border-color: rgba(34, 211, 238, 0.55);
+      color: #67e8f9;
     }
 
     .search-wrap {
@@ -273,7 +278,7 @@
       padding: 8px 14px 8px 36px;
       border-radius: 8px;
       border: 1px solid var(--border-hairline);
-      background: rgba(9, 13, 22, 0.7);
+      background: rgba(15, 23, 42, 0.75);
       color: var(--text-primary);
       font-size: 0.88rem;
       min-width: 220px;
@@ -286,7 +291,7 @@
     }
 
     .status-note {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--text-secondary);
       margin-bottom: 16px;
     }
@@ -306,12 +311,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s, border-color 0.22s;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
     }
 
     .game-card:hover {
       transform: translateY(-4px);
       border-color: var(--border-active);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.45);
     }
 
     .game-thumb {
@@ -331,10 +337,10 @@
       display: block;
     }
 
-    .thumb-slate { background: linear-gradient(135deg, #1e293b, #0f172a); color: #38bdf8; }
-    .thumb-indigo { background: linear-gradient(135deg, #1e1b4b, #0f172a); color: #818cf8; }
-    .thumb-teal { background: linear-gradient(135deg, #134e4a, #0f172a); color: #2dd4bf; }
-    .thumb-violet { background: linear-gradient(135deg, #2e1065, #0f172a); color: #c084fc; }
+    .thumb-slate { background: linear-gradient(135deg, #1d4ed8, #1e293b); color: #67e8f9; }
+    .thumb-indigo { background: linear-gradient(135deg, #4f46e5, #1e1b4b); color: #c4b5fd; }
+    .thumb-teal { background: linear-gradient(135deg, #0d9488, #134e4a); color: #5eead4; }
+    .thumb-violet { background: linear-gradient(135deg, #7e22ce, #2e1065); color: #e9d5ff; }
 
     .game-tag {
       position: absolute;
@@ -344,7 +350,7 @@
       border-radius: 6px;
       font-size: 0.72rem;
       font-weight: 600;
-      background: rgba(9, 13, 22, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--border-hairline);
       color: var(--text-primary);
     }
@@ -369,9 +375,9 @@
       width: 100%;
       padding: 9px 12px;
       border-radius: 8px;
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      background: rgba(34, 211, 238, 0.1);
-      color: var(--accent-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.16);
+      color: #67e8f9;
       font-weight: 600;
       font-size: 0.88rem;
       cursor: pointer;
@@ -390,7 +396,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border-hairline);
-      background: rgba(9, 13, 22, 0.9);
+      background: rgba(15, 23, 42, 0.9);
       padding: 26px 5%;
       text-align: center;
       color: var(--text-secondary);
@@ -420,7 +426,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 13, 0.88);
+      background: rgba(9, 13, 22, 0.84);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -434,18 +440,18 @@
     }
 
     .modal-box {
-      background: #0f172a;
+      background: #1e293b;
       border: 1px solid var(--border-hairline);
       border-radius: 14px;
       width: 100%;
       max-width: 820px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .modal-top {
       padding: 14px 18px;
-      background: rgba(30, 41, 59, 0.5);
+      background: rgba(51, 65, 85, 0.6);
       border-bottom: 1px solid var(--border-hairline);
       display: flex;
       justify-content: space-between;
@@ -460,7 +466,7 @@
     }
 
     .close-btn {
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(148, 163, 184, 0.16);
       border: 1px solid var(--border-hairline);
       color: var(--text-primary);
       padding: 6px 12px;
@@ -490,11 +496,11 @@
       height: 460px;
       border: 1px solid var(--border-active);
       border-radius: 8px;
-      background: #090d16;
+      background: #0f172a;
     }
 
     #gameCanvas {
-      background: #090d16;
+      background: #0f172a;
       border: 1px solid var(--border-active);
       border-radius: 8px;
       max-width: 100%;
@@ -657,7 +663,7 @@
   <script>
     const FEED_URL = 'https://gamemonetize.com/feed.php?format=0&num=50&page=1';
 
-    /* Subtle Particle Mesh */
+    /* Live Particle Mesh */
     const bgCanvas = document.getElementById('bgCanvas');
     const bgCtx = bgCanvas.getContext('2d');
     let nodes = [];
@@ -671,13 +677,13 @@
     window.addEventListener('mousemove', e => { pointer.x = e.x; pointer.y = e.y; });
     resizeMesh();
 
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 64; i++) {
       nodes.push({
         x: Math.random() * bgCanvas.width,
         y: Math.random() * bgCanvas.height,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: (Math.random() - 0.5) * 0.55,
-        r: Math.random() * 1.6 + 1
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        r: Math.random() * 1.9 + 1.2
       });
     }
 
@@ -692,16 +698,16 @@
 
         bgCtx.beginPath();
         bgCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        bgCtx.fillStyle = 'rgba(34, 211, 238, 0.45)';
+        bgCtx.fillStyle = 'rgba(103, 232, 249, 0.72)';
         bgCtx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
           const n2 = nodes[j];
           const d = Math.hypot(n.x - n2.x, n.y - n2.y);
-          if (d < 135) {
+          if (d < 150) {
             bgCtx.beginPath();
-            bgCtx.strokeStyle = `rgba(99, 102, 241, ${(1 - d / 135) * 0.28})`;
-            bgCtx.lineWidth = 0.8;
+            bgCtx.strokeStyle = `rgba(165, 180, 252, ${(1 - d / 150) * 0.45})`;
+            bgCtx.lineWidth = 0.9;
             bgCtx.moveTo(n.x, n.y);
             bgCtx.lineTo(n2.x, n2.y);
             bgCtx.stroke();
@@ -709,9 +715,9 @@
         }
         if (pointer.x !== null) {
           const md = Math.hypot(n.x - pointer.x, n.y - pointer.y);
-          if (md < 140) {
+          if (md < 165) {
             bgCtx.beginPath();
-            bgCtx.strokeStyle = `rgba(34, 211, 238, ${(1 - md / 140) * 0.35})`;
+            bgCtx.strokeStyle = `rgba(34, 211, 238, ${(1 - md / 165) * 0.55})`;
             bgCtx.moveTo(n.x, n.y);
             bgCtx.lineTo(pointer.x, pointer.y);
             bgCtx.stroke();
@@ -824,7 +830,7 @@
         return;
       }
 
-      grid.innerHTML = list.map((g, idx) => {
+      grid.innerHTML = list.map(g => {
         const encoded = encodeURIComponent(g.id);
         const visual = g.thumb
           ? `<img src="${g.thumb}" alt="${g.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.style.display='none'" />`
@@ -924,10 +930,10 @@
           score += 10;
           food = {x: Math.floor(Math.random()*20)*20, y: Math.floor(Math.random()*20)*20};
         } else snake.pop();
-        ctx.fillStyle = '#090d16'; ctx.fillRect(0,0,400,400);
-        ctx.fillStyle = '#818cf8'; ctx.fillRect(food.x, food.y, 18, 18);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,400,400);
+        ctx.fillStyle = '#a5b4fc'; ctx.fillRect(food.x, food.y, 18, 18);
         ctx.fillStyle = '#22d3ee'; snake.forEach(s => ctx.fillRect(s.x, s.y, 18, 18));
-        ctx.fillStyle = '#f1f5f9'; ctx.font = '15px sans-serif'; ctx.fillText('Score: ' + score, 12, 24);
+        ctx.fillStyle = '#f8fafc'; ctx.font = '15px sans-serif'; ctx.fillText('Score: ' + score, 12, 24);
       }, 115);
     }
 
@@ -944,10 +950,10 @@
         if (bx > 496 && by > ay && by < ay + 80) vx = -Math.abs(vx);
         if (bx < 0) { aScore++; bx = 260; by = 170; }
         if (bx > 520) { pScore++; bx = 260; by = 170; }
-        ctx.fillStyle = '#090d16'; ctx.fillRect(0,0,520,340);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,520,340);
         ctx.fillStyle = '#22d3ee'; ctx.fillRect(12, py, 10, 80);
-        ctx.fillStyle = '#818cf8'; ctx.fillRect(498, ay, 10, 80);
-        ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI*2); ctx.fillStyle = '#f1f5f9'; ctx.fill();
+        ctx.fillStyle = '#a5b4fc'; ctx.fillRect(498, ay, 10, 80);
+        ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI*2); ctx.fillStyle = '#f8fafc'; ctx.fill();
         ctx.font = '16px sans-serif'; ctx.fillText(`You: ${pScore}  |  CPU: ${aScore}`, 205, 26);
         activeGameLoop = requestAnimationFrame(loop);
       }
@@ -969,10 +975,10 @@
         bricks.forEach(b => {
           if (b.alive && bx > b.x && bx < b.x+56 && by > b.y && by < b.y+18) { b.alive = false; vy *= -1; }
         });
-        ctx.fillStyle = '#090d16'; ctx.fillRect(0,0,480,340);
-        bricks.forEach(b => { if (b.alive) { ctx.fillStyle = '#6366f1'; ctx.fillRect(b.x, b.y, 56, 18); } });
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,480,340);
+        bricks.forEach(b => { if (b.alive) { ctx.fillStyle = '#818cf8'; ctx.fillRect(b.x, b.y, 56, 18); } });
         ctx.fillStyle = '#22d3ee'; ctx.fillRect(px, 318, 90, 10);
-        ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI*2); ctx.fillStyle = '#f1f5f9'; ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI*2); ctx.fillStyle = '#f8fafc'; ctx.fill();
         activeGameLoop = requestAnimationFrame(loop);
       }
       loop();
@@ -991,12 +997,12 @@
         if (y < 0 || y > 345 || (pipeX < 95 && pipeX > 35 && (y < gapY || y > gapY + 115))) {
           y = 160; vy = 0; pipeX = 420; score = 0;
         }
-        ctx.fillStyle = '#090d16'; ctx.fillRect(0,0,420,360);
-        ctx.fillStyle = '#475569';
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,420,360);
+        ctx.fillStyle = '#64748b';
         ctx.fillRect(pipeX, 0, 45, gapY);
         ctx.fillRect(pipeX, gapY + 115, 45, 360);
         ctx.fillStyle = '#22d3ee'; ctx.fillRect(65, y, 22, 22);
-        ctx.fillStyle = '#f1f5f9'; ctx.font = '16px sans-serif'; ctx.fillText('Score: ' + score, 16, 26);
+        ctx.fillStyle = '#f8fafc'; ctx.font = '16px sans-serif'; ctx.fillText('Score: ' + score, 16, 26);
         activeGameLoop = requestAnimationFrame(loop);
       }
       loop();
@@ -1009,7 +1015,7 @@
       c.onmousemove = e => { px = e.clientX - c.getBoundingClientRect().left - 35; };
       function loop() {
         if (Math.random() < 0.04) items.push({x: Math.random()*410, y: 0, bad: Math.random() < 0.3});
-        ctx.fillStyle = '#090d16'; ctx.fillRect(0,0,440,340);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,440,340);
         items.forEach((it, idx) => {
           it.y += 3.5;
           ctx.fillStyle = it.bad ? '#f87171' : '#22d3ee';
@@ -1019,8 +1025,8 @@
             items.splice(idx, 1);
           }
         });
-        ctx.fillStyle = '#818cf8'; ctx.fillRect(px, 312, 70, 11);
-        ctx.fillStyle = '#f1f5f9'; ctx.font = '16px sans-serif'; ctx.fillText('Score: ' + score, 14, 26);
+        ctx.fillStyle = '#a5b4fc'; ctx.fillRect(px, 312, 70, 11);
+        ctx.fillStyle = '#f8fafc'; ctx.font = '16px sans-serif'; ctx.fillText('Score: ' + score, 14, 26);
         activeGameLoop = requestAnimationFrame(loop);
       }
       loop();
@@ -1033,7 +1039,7 @@
       const grid = document.getElementById('memGrid');
       syms.forEach(sym => {
         const card = document.createElement('button');
-        card.style.cssText = 'height:72px;font-size:1.3rem;font-weight:700;border-radius:10px;border:1px solid rgba(148,163,184,0.25);background:#1e293b;color:#22d3ee;cursor:pointer;';
+        card.style.cssText = 'height:72px;font-size:1.3rem;font-weight:700;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:#334155;color:#67e8f9;cursor:pointer;';
         card.textContent = '?';
         card.onclick = () => {
           if (card.textContent !== '?' || flipped.length === 2) return;
@@ -1065,7 +1071,7 @@
         grid.innerHTML = '';
         board.forEach((val, i) => {
           const btn = document.createElement('button');
-          btn.style.cssText = 'height:84px;font-size:1.8rem;font-weight:700;border-radius:10px;border:1px solid rgba(148,163,184,0.25);background:#1e293b;color:#22d3ee;cursor:pointer;';
+          btn.style.cssText = 'height:84px;font-size:1.8rem;font-weight:700;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:#334155;color:#67e8f9;cursor:pointer;';
           btn.textContent = val;
           btn.onclick = () => {
             if (val || win(board)) return;
@@ -1097,10 +1103,10 @@
         }
       };
       function loop() {
-        ctx.fillStyle = '#090d16'; ctx.fillRect(0,0,440,320);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,440,320);
         ctx.beginPath(); ctx.arc(tx, ty, 20, 0, Math.PI*2); ctx.fillStyle = '#22d3ee'; ctx.fill();
-        ctx.beginPath(); ctx.arc(tx, ty, 7, 0, Math.PI*2); ctx.fillStyle = '#090d16'; ctx.fill();
-        ctx.fillStyle = '#f1f5f9'; ctx.font = '16px sans-serif'; ctx.fillText('Hits: ' + score, 16, 26);
+        ctx.beginPath(); ctx.arc(tx, ty, 7, 0, Math.PI*2); ctx.fillStyle = '#0f172a'; ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = '16px sans-serif'; ctx.fillText('Hits: ' + score, 16, 26);
         activeGameLoop = requestAnimationFrame(loop);
       }
       loop();
